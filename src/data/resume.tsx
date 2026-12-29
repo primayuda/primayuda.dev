@@ -66,7 +66,7 @@ export const DATA = {
     { href: "/blog", icon: Library, label: "Blog" },
   ],
   contact: {
-    email: "aprita.primayuda@gmail.com",
+    email: "hello@primayuda.dev",
     tel: "+62 811-104-584",
     social: {
       LinkedIn: {
@@ -83,7 +83,7 @@ export const DATA = {
       },
       email: {
         name: "Send Email",
-        url: "mailto:aprita.primayuda@gmail.com",
+        url: "mailto:hello@primayuda.dev",
         icon: Icons.email,
         navbar: true,
       },

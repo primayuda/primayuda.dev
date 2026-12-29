@@ -58,7 +58,7 @@ Writing on service delivery, diving, and everyday life:
 
 ## Contact
 
-- Email: [aprita.primayuda@gmail.com](mailto:aprita.primayuda@gmail.com)
+- Email: [hello@primayuda.dev](mailto:hello@primayuda.dev)
 - Phone: +62 811-104-584
 
 Interested in service delivery, managed services, or diving in Komodo? Reach out — happy to connect.
