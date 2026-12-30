@@ -22,8 +22,9 @@ const sectionComponents: Record<string, React.ReactNode> = {
           <h2 className="text-xl font-bold">{DATA.sections.about.heading}</h2>
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-primary">
             <Markdown>{DATA.summary}</Markdown>
+            <Markdown>{DATA.blogIntro}</Markdown>
           </div>
         </BlurFade>
       </div>
