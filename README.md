@@ -52,6 +52,7 @@ Service Delivery Management · IT Managed Services · Enterprise Account Managem
 
 Writing on service delivery, diving, and everyday life:
 
+- [Perubahan Itu Konstan](https://primayuda.dev/blog/perubahan-itu-konstan) — a reflection after the Ruang Bakat webinar on change, competence, and the AI era
 - [Karakter Terbaik Manusia](https://primayuda.dev/blog/karakter-terbaik-manusia) — Surah Al-Insan and giving without expecting anything back
 - [What Normal Looks Like](https://primayuda.dev/blog/what-normal-looks-like) — noticing the small deviation before it becomes the emergency
 - [Tersangkut di Bajo](https://primayuda.dev/blog/tersangkut-di-bajo) — from dive instructor to full-time marine tourism in Labuan Bajo

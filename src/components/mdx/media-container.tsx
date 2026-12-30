@@ -5,6 +5,7 @@ interface MediaContainerProps {
   alt?: string;
   type?: "image" | "video";
   poster?: string;
+  fit?: "cover" | "natural";
   className?: string;
 }
 
@@ -13,6 +14,7 @@ export function MediaContainer({
   alt = "",
   type = "image",
   poster,
+  fit = "cover",
   className = "",
 }: MediaContainerProps) {
   if (type === "video") {
@@ -31,6 +33,14 @@ export function MediaContainer({
           className="aspect-[9/16] h-auto w-full bg-black"
           aria-label={alt}
         />
+      </div>
+    );
+  }
+
+  if (fit === "natural") {
+    return (
+      <div className={`ring-4 ring-muted mx-auto my-6 w-full overflow-hidden rounded-lg ${className}`}>
+        <img src={src} alt={alt} className="h-auto w-full" />
       </div>
     );
   }
