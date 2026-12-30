@@ -11,6 +11,10 @@ interface Props {
   description?: string;
   image?: string;
   canonicalURL?: string;
+  lang?: string;
+  type?: "website" | "article";
+  publishedAt?: string;
+  updatedAt?: string;
 }
 
 const {
@@ -18,11 +22,17 @@ const {
   description = DATA.description,
   image,
   canonicalURL = Astro.url.href,
+  lang = CONFIG.site.locale.split("_")[0],
+  type = "website",
+  publishedAt,
+  updatedAt,
 } = Astro.props;
 
+const siteName = DATA.name.split(" - ")[0] || DATA.name;
 const pageTitle = title
-  ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", DATA.name)
+  ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", siteName)
   : DATA.name;
+const ogLocale = lang === "id" ? "id_ID" : CONFIG.site.locale;
 const ogImage = image
   ? image.startsWith("http")
     ? image
@@ -35,7 +45,7 @@ const personLd = personJsonLd();
 ---
 
 <html
-  lang={CONFIG.site.locale.split("_")[0]}
+  lang={lang}
   style={`font-size: ${baseFontSize}%;`}
 >
   <head>
@@ -116,6 +126,12 @@ const personLd = personJsonLd();
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={siteName}
+      href={`${CONFIG.site.url}/rss.xml`}
+    />
 
     <!-- Robots -->
     <meta name="robots" content={CONFIG.seo.robots} />
@@ -125,13 +141,21 @@ const personLd = personJsonLd();
     />
 
     <!-- OpenGraph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content={DATA.name} />
-    <meta property="og:locale" content={CONFIG.site.locale} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:image" content={ogImage} />
+    {
+      type === "article" && publishedAt && (
+        <>
+          <meta property="article:published_time" content={publishedAt} />
+          <meta property="article:modified_time" content={updatedAt ?? publishedAt} />
+        </>
+      )
+    }
 
     <!-- Twitter -->
     <meta name="twitter:card" content={CONFIG.seo.twitterCard} />

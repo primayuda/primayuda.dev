@@ -114,6 +114,14 @@ export function timeRequired(readingMins: number, videoSeconds: number) {
   return seconds > 0 ? `PT${minutes}M${seconds}S` : `PT${minutes}M`;
 }
 
+function isoVideoDuration(totalSeconds: number) {
+  const seconds = Math.round(totalSeconds);
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+  if (minutes <= 0) return `PT${remainder}S`;
+  return remainder > 0 ? `PT${minutes}M${remainder}S` : `PT${minutes}M`;
+}
+
 const videoFiles = import.meta.glob("../../public/blog/*.mp4", {
   query: "?inline",
   import: "default",
@@ -125,13 +133,17 @@ export function timingForPost(id: string, body?: string) {
     throw new Error(`Blog post ${id} has no body to measure`);
   }
   const minutes = readingMinutes(body);
-  let videoSeconds = 0;
-  for (const src of videoSources(body)) {
-    if (!src.startsWith("/") || src.includes("..")) continue;
-    videoSeconds += mp4DurationSeconds(videoBytes(src));
-  }
+  const clips = videoSources(body).flatMap((src) => {
+    if (!src.startsWith("/") || src.includes("..")) return [];
+    return [{ src, seconds: mp4DurationSeconds(videoBytes(src)) }];
+  });
+  const videoSeconds = clips.reduce((total, clip) => total + clip.seconds, 0);
+  const clip = clips[0];
   return {
     timeLabel: formatTimeLabel(minutes, videoSeconds),
     timeRequired: timeRequired(minutes, videoSeconds),
+    video: clip
+      ? { src: clip.src, duration: isoVideoDuration(clip.seconds) }
+      : null,
   };
 }

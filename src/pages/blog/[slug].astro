@@ -22,6 +22,7 @@ export async function getStaticPaths() {
         post,
         timeLabel: timing.timeLabel,
         timeRequired: timing.timeRequired,
+        video: timing.video,
         previousPost: index > 0 ? sortedPosts[index - 1] : null,
         nextPost: index < sortedPosts.length - 1 ? sortedPosts[index + 1] : null,
       },
@@ -29,8 +30,9 @@ export async function getStaticPaths() {
   }));
 }
 
-const { post, previousPost, nextPost, timeLabel, timeRequired: duration } = Astro.props;
-const { title, publishedAt, summary, image } = post.data;
+const { post, previousPost, nextPost, timeLabel, timeRequired: duration, video } = Astro.props;
+const { title, publishedAt, updatedAt, summary, image, lang = "en" } = post.data;
+const dateModified = updatedAt ?? publishedAt;
 const slug = post.id;
 
 const { Content } = await render(post);
@@ -40,7 +42,8 @@ const jsonLd = JSON.stringify({
   "@type": "BlogPosting",
   headline: title,
   datePublished: publishedAt,
-  dateModified: publishedAt,
+  dateModified,
+  inLanguage: lang,
   description: summary,
   timeRequired: duration,
   image: image
@@ -49,6 +52,23 @@ const jsonLd = JSON.stringify({
       : `${DATA.url}${image}`
     : `${DATA.url}${DATA.ogImage}`,
   url: `${DATA.url}/blog/${slug}`,
+  ...(video
+    ? {
+        video: {
+          "@type": "VideoObject",
+          name: title,
+          description: summary,
+          thumbnailUrl: image
+            ? image.startsWith("http")
+              ? image
+              : `${DATA.url}${image}`
+            : `${DATA.url}${DATA.ogImage}`,
+          uploadDate: publishedAt,
+          duration: video.duration,
+          contentUrl: video.src.startsWith("http") ? video.src : `${DATA.url}${video.src}`,
+        },
+      }
+    : {}),
   author: {
     "@type": "Person",
     "@id": `${DATA.url}/#person`,
@@ -63,6 +83,10 @@ const jsonLd = JSON.stringify({
   description={summary}
   image={image}
   canonicalURL={`${DATA.url}/blog/${slug}`}
+  lang={lang}
+  type="article"
+  publishedAt={publishedAt}
+  updatedAt={dateModified}
 >
   <section id="blog">
     <script is:inline type="application/ld+json" set:html={jsonLd} />
