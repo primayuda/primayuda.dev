@@ -3,6 +3,7 @@ export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import { DATA } from "@/data/resume";
+import { timingForPost } from "@/lib/reading-time";
 import { formatDate } from "@/lib/utils";
 import { mdxComponents } from "@/mdx-components";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -13,17 +14,22 @@ export async function getStaticPaths() {
     if (new Date(a.data.publishedAt) > new Date(b.data.publishedAt)) return -1;
     return 1;
   });
-  return sortedPosts.map((post, index) => ({
-    params: { slug: post.id },
-    props: {
-      post,
-      previousPost: index > 0 ? sortedPosts[index - 1] : null,
-      nextPost: index < sortedPosts.length - 1 ? sortedPosts[index + 1] : null,
-    },
+  return Promise.all(sortedPosts.map(async (post, index) => {
+    const timing = timingForPost(post.id, post.body);
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        timeLabel: timing.timeLabel,
+        timeRequired: timing.timeRequired,
+        previousPost: index > 0 ? sortedPosts[index - 1] : null,
+        nextPost: index < sortedPosts.length - 1 ? sortedPosts[index + 1] : null,
+      },
+    };
   }));
 }
 
-const { post, previousPost, nextPost } = Astro.props;
+const { post, previousPost, nextPost, timeLabel, timeRequired: duration } = Astro.props;
 const { title, publishedAt, summary, image } = post.data;
 const slug = post.id;
 
@@ -36,6 +42,7 @@ const jsonLd = JSON.stringify({
   datePublished: publishedAt,
   dateModified: publishedAt,
   description: summary,
+  timeRequired: duration,
   image: image
     ? image.startsWith("http")
       ? image
@@ -89,6 +96,8 @@ const jsonLd = JSON.stringify({
       </h1>
       <p class="text-sm text-muted-foreground">
         {formatDate(publishedAt)}
+        <span class="px-1.5" aria-hidden="true">·</span>
+        <span>{timeLabel}</span>
       </p>
     </div>
     <div class="my-6 flex w-full items-center">
