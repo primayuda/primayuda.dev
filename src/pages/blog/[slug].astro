@@ -51,7 +51,7 @@ const jsonLd = JSON.stringify({
       ? image
       : `${DATA.url}${image}`
     : `${DATA.url}${DATA.ogImage}`,
-  url: `${DATA.url}/blog/${slug}`,
+  url: `${DATA.url}/blog/${slug}/`,
   ...(video
     ? {
         video: {
@@ -82,7 +82,7 @@ const jsonLd = JSON.stringify({
   title={title}
   description={summary}
   image={image}
-  canonicalURL={`${DATA.url}/blog/${slug}`}
+  canonicalURL={`${DATA.url}/blog/${slug}/`}
   lang={lang}
   type="article"
   publishedAt={publishedAt}
@@ -102,7 +102,7 @@ const jsonLd = JSON.stringify({
         Home
       </a>
       <a
-        href="/blog"
+        href="/blog/"
         class="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group"
         aria-label="Back to Blog"
       >
@@ -142,7 +142,7 @@ const jsonLd = JSON.stringify({
         {
           previousPost ? (
             <a
-              href={`/blog/${previousPost.id}`}
+              href={`/blog/${previousPost.id}/`}
               class="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors"
             >
               <span class="flex items-center gap-1 text-xs text-muted-foreground">
@@ -161,7 +161,7 @@ const jsonLd = JSON.stringify({
         {
           nextPost ? (
             <a
-              href={`/blog/${nextPost.id}`}
+              href={`/blog/${nextPost.id}/`}
               class="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors text-right"
             >
               <span class="flex items-center justify-end gap-1 text-xs text-muted-foreground">

@@ -21,13 +21,14 @@ const {
   title,
   description = DATA.description,
   image,
-  canonicalURL = Astro.url.href,
+  canonicalURL: canonicalProp,
   lang = CONFIG.site.locale.split("_")[0],
   type = "website",
   publishedAt,
   updatedAt,
 } = Astro.props;
 
+const canonicalURL = canonicalProp ?? canonicalFrom(Astro.url);
 const siteName = DATA.name.split(" - ")[0] || DATA.name;
 const pageTitle = title
   ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", siteName)
@@ -42,6 +43,11 @@ const ogImage = image
 const { light, dark, radius } = CONFIG.theme;
 const { baseFontSize } = CONFIG.typography;
 const personLd = personJsonLd();
+
+function canonicalFrom(request: URL) {
+  const pathname = request.pathname.endsWith("/") ? request.pathname : `${request.pathname}/`;
+  return new URL(pathname, CONFIG.site.url).href;
+}
 ---
 
 <html

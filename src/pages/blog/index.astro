@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import BlogList from "@/components/BlogList";
+import { CONFIG } from "@/data/config";
 import { getCollection } from "astro:content";
 import { paginate, normalizePage } from "@/lib/pagination";
 import { ChevronLeft } from "lucide-react";
@@ -13,9 +14,15 @@ const sortedPosts = [...allPosts].sort((a, b) => {
   return 1;
 });
 
-const pageParam = Astro.url.searchParams.get("page") ?? undefined;
+const pageParam = Astro.url.searchParams.get("page");
 const totalPages = Math.ceil(sortedPosts.length / PAGE_SIZE);
-const currentPage = normalizePage(pageParam, totalPages);
+const currentPage = normalizePage(pageParam ?? undefined, totalPages);
+if (pageParam !== null && (currentPage === 1 || pageParam !== String(currentPage))) {
+  return Astro.redirect(currentPage <= 1 ? "/blog/" : `/blog/?page=${currentPage}`, 301);
+}
+const canonicalURL = currentPage > 1
+  ? `${CONFIG.site.url}/blog/?page=${currentPage}`
+  : `${CONFIG.site.url}/blog/`;
 const { items: paginatedPosts, pagination } = paginate(sortedPosts, {
   page: currentPage,
   pageSize: PAGE_SIZE,
@@ -29,7 +36,7 @@ const posts = paginatedPosts.map((post) => ({
 }));
 ---
 
-<Layout title="Blog" description="Thoughts on software development, life, and more.">
+<Layout title="Blog" description="Thoughts on software development, life, and more." canonicalURL={canonicalURL}>
   <a
     href="/"
     class="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group"

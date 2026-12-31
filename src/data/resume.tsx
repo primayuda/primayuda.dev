@@ -14,7 +14,7 @@ export const DATA = {
   summary:
     "I've spent 20+ years leading enterprise IT, telecom, and cybersecurity delivery across Indonesia — currently at Cisco. I also run two dive centers, which is where I learned that uptime and safety are the same discipline whether the stakes are an SLA or a diver's air.",
   blogIntro:
-    "I also write. The [blog](/blog) holds personal essays on service delivery, diving, faith, and the changes I am living through.",
+    "I also write. The [blog](/blog/) holds personal essays on service delivery, diving, faith, and the changes I am living through.",
   avatarUrl: "/picofme.webp",
   ogImage: "/og_image.webp",
   sections: {
@@ -65,7 +65,7 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: House, label: "Home" },
-    { href: "/blog", icon: Library, label: "Blog" },
+    { href: "/blog/", icon: Library, label: "Blog" },
   ],
   contact: {
     email: "hello@primayuda.dev",

@@ -43,6 +43,7 @@ const { dates: blogDates, newest: newestPost } = blogLastmods();
 export default defineConfig({
   site: CONFIG.site.url,
   output: 'server',
+  trailingSlash: 'always',
 
   adapter: cloudflare(),
 
