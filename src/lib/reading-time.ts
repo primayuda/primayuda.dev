@@ -11,8 +11,26 @@ export function countWords(markdown: string) {
   return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 }
 
+/**
+ * Estimated seconds a reader spends with an interactive MDX component. These
+ * have no fixed duration like a video, so each gets a flat budget that covers
+ * watching it and reading its captions.
+ */
+const INTERACTIVE_SECONDS: Record<string, number> = {
+  SolarSystem: 45,
+};
+
+export function interactiveSeconds(markdown: string) {
+  return Object.entries(INTERACTIVE_SECONDS).reduce((total, [name, seconds]) => {
+    const uses = markdown.match(new RegExp(`<${name}\\b`, "g"))?.length ?? 0;
+    return total + uses * seconds;
+  }, 0);
+}
+
 export function readingMinutes(markdown: string) {
-  return Math.max(1, Math.ceil(countWords(markdown) / WORDS_PER_MINUTE));
+  const seconds =
+    (countWords(markdown) / WORDS_PER_MINUTE) * 60 + interactiveSeconds(markdown);
+  return Math.max(1, Math.ceil(seconds / 60));
 }
 
 export function videoSources(markdown: string) {
